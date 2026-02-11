@@ -1,0 +1,19 @@
+# 의존성 모듈
+node_modules/
+
+# 빌드 결과물
+build/
+
+# 원본 텍스트 데이터 (보안 및 용량 방지)
+*.txt
+
+# 대용량 미디어 파일 (깃허브 용량 제한 방지)
+# 만약 미디어까지 다 올리고 싶다면 이 줄은 지우세요. 
+# 하지만 깃허브는 저장소당 1GB, 파일당 100MB 제한이 있습니다.
+public/assets/images/
+public/assets/videos/
+public/assets/audios/
+
+# 로컬 설정 파일
+.DS_Store
+.env

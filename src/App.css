@@ -1,4 +1,5 @@
-/* 기본 레이아웃 */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
+
 .app-container {
   max-width: 414px;
   margin: 0 auto;
@@ -7,82 +8,89 @@
   flex-direction: column;
   background-color: #f7f7f7;
   overflow: hidden;
+  /* 폰트 우선순위 수정 */
+  font-family: "Pretendard Variable", Pretendard, -apple-system, sans-serif;
 }
 
-/* 헤더 */
-.header { padding: 15px; background: rgba(255, 255, 255, 0.9); border-bottom: 1px solid #eee; }
-.artist-selector { display: flex; gap: 8px; margin-bottom: 10px; }
-.artist-selector button { flex: 1; padding: 6px; border: 1px solid #ddd; border-radius: 6px; background: #fff; cursor: pointer; }
-.artist-selector button.active { background: #3498db; color: #fff; border-color: #3498db; font-weight: bold; }
+/* 2. 헤더 영역 */
+.header {
+  padding: 12px 16px;
+  background: #ffffff;
+  border-bottom: 1px solid #eeeeee;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 100;
+}
+.artist-selector { display: flex; gap: 8px; }
+.artist-selector button {
+  flex: 1; padding: 8px; border: 1px solid #dddddd; border-radius: 8px;
+  background: #ffffff; font-size: 13px; cursor: pointer; transition: 0.2s;
+}
+.artist-selector button.active { background: #3498db; color: #ffffff; border-color: #3498db; font-weight: bold; }
+
 .header-main { display: flex; justify-content: space-between; align-items: center; }
-.search-bar { width: 100%; margin-top: 10px; padding: 8px; border-radius: 15px; border: 1px solid #eee; box-sizing: border-box; }
+.header-main h1 { font-size: 18px; margin: 0; color: #333333; }
+.view-toggle { background: #f0f0f0; border: none; padding: 6px 12px; border-radius: 20px; font-size: 11px; font-weight: bold; cursor: pointer; }
 
-/* 채팅 목록 */
-.chat-list { flex: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 20px; }
-
-/* 날짜 구분선 */
-.date-divider {
-  text-align: center;
-  margin: 30px 0 20px;
-  position: relative;
+/* 3. 검색창 및 내비게이션 */
+.tools { display: flex; flex-direction: column; gap: 8px; }
+.search-box { position: relative; width: 100%; display: flex; align-items: center; }
+.search-bar {
+  width: 100%; padding: 10px 85px 10px 15px; border-radius: 12px; border: 1px solid #eeeeee;
+  background: #f9f9f9; box-sizing: border-box; outline: none; font-size: 13px;
 }
-.date-divider::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: rgba(0, 0, 0, 0.06);
+.search-nav {
+  position: absolute; right: 10px; display: flex; align-items: center; gap: 4px;
 }
-.date-divider span {
-  position: relative;
-  background: #f7f7f7;
-  padding: 0 15px;
-  font-size: 11px;
-  color: #999;
+.search-count { font-size: 11px; color: #999; margin-right: 4px; }
+.search-nav button {
+  border: none; background: #eee; border-radius: 4px; padding: 2px 6px; cursor: pointer; font-size: 10px;
 }
 
-/* 메시지 구조 */
-.message-row { display: flex; gap: 10px; align-items: flex-start; }
-.profile-area img { width: 42px; height: 42px; border-radius: 16px; object-fit: cover; }
-.sender-name { font-size: 12px; color: #666; margin-bottom: 4px; display: block; }
+.calendar-container {
+  display: flex; align-items: center; gap: 8px; background: #eef7ff; padding: 8px 12px; border-radius: 10px; border: 1px solid #d0e8ff;
+}
+.info-label { font-size: 11px; color: #3498db; font-weight: bold; }
+.date-select { flex: 1; border: none; background: transparent; font-size: 13px; outline: none; cursor: pointer; }
+
+/* 4. 채팅 리스트 및 강조 효과 */
+.chat-list { flex: 1; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth; }
+
+.match-row { background-color: rgba(255, 235, 59, 0.08); border-radius: 8px; }
+.current-focus { background-color: rgba(255, 235, 59, 0.25) !important; }
+.highlight { background-color: #fff176; font-weight: bold; color: #000; padding: 0 1px; border-radius: 2px; }
+
+.date-divider { text-align: center; margin: 25px 0 15px; position: relative; }
+.date-divider::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: rgba(0, 0, 0, 0.05); }
+.date-divider span { position: relative; background: #f7f7f7; padding: 0 12px; font-size: 11px; color: #999; }
+
+/* 5. 메시지 디자인 */
+.message-row { display: flex; gap: 10px; padding: 6px 4px; transition: background-color 0.3s; }
+.profile-area img { width: 40px; height: 40px; border-radius: 15px; object-fit: cover; background: #eee; }
+.sender-name { font-size: 12px; color: #777; margin-bottom: 4px; display: block; }
 .bubble-row { display: flex; align-items: flex-end; gap: 5px; }
 
-/* 텍스트 말풍선 */
 .bubble.text {
-  background: #fff;
-  padding: 9px 13px;
-  border-radius: 16px;
-  border-top-left-radius: 2px;
-  max-width: 240px;
-  font-size: 14.5px;
-  box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+  background: #ffffff; padding: 10px 14px; border-radius: 16px; border-top-left-radius: 2px;
+  max-width: 240px; font-size: 14.5px; line-height: 1.5; box-shadow: 0 1px 2px rgba(0,0,0,0.06); word-break: break-all;
 }
 
-/* 보이스바: 배경/테두리 삭제 & 보이스바 자체를 흰색으로 보정 */
-.voice-container-final {
-  background: transparent;
-  padding: 0;
-  min-width: 210px;
-}
-.voice-container-final audio {
-  width: 100%;
-  height: 35px;
-  /* 팁: 이 필터를 사용하면 브라우저의 회색 오디오바가 흰색 베이스에 검정 버튼으로 보입니다 */
-  filter: invert(0.9) brightness(1.5) contrast(1.2) grayscale(1);
-}
+/* 6. 미디어 및 보이스바 */
+.media-transparent { max-width: 220px; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.media-transparent img, .media-transparent video { width: 100%; display: block; }
+.voice-bubble { width: 220px; height: 40px; background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.voice-bubble audio { width: 100%; height: 100%; }
 
-/* 이미지/영상: 테두리 삭제 */
-.media-container-final img, .media-container-final video {
-  max-width: 220px;
-  border-radius: 12px;
-  display: block;
-}
+.time-tag { font-size: 10px; color: #aaa; min-width: 50px; }
 
-.time-tag { font-size: 10px; color: #aaa; white-space: nowrap; margin-bottom: 2px; }
-
-/* 갤러리 */
-.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; overflow-y: auto; }
-.gallery-item { aspect-ratio: 1/1; }
+/* 7. 갤러리 */
+.gallery-grid-container { flex: 1; overflow-y: auto; background: #fff; }
+.gallery-wrapper { display: flex; flex-direction: column; padding-bottom: 40px; }
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 2px; }
+.gallery-item { width: 100%; aspect-ratio: 1 / 1; overflow: hidden; background: #f0f0f0; }
 .gallery-item img, .gallery-item video { width: 100%; height: 100%; object-fit: cover; }
+.load-more-btn { margin: 30px auto; padding: 12px 30px; background-color: #3498db; color: white; border: none; border-radius: 25px; cursor: pointer; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: #dddddd; border-radius: 10px; }
